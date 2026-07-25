@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PicHub · GitHub for Images</title>
+    <!-- Tailwind CSS (デザインベース) -->
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="共有画像サイト.css">
+</head>
+<body class="bg-[#0d1117] text-[#c9d1d9] min-h-screen font-sans">
+
+    <!-- 🐈 GitHub風ダークヘッダー -->
+    <header class="bg-[#161b22] border-b border-[#30363d] sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <!-- 偽のOctocatロゴ -->
+                <a href="index.html" class="text-xl font-bold flex items-center gap-2 text-[#f0f6fc] hover:text-[#8b949e] transition-colors">
+                    🐈 <span class="font-mono tracking-tight font-semibold">PicHub</span>
+                </a>
+                <span class="text-xs bg-[#21262d] text-[#8b949e] px-2 py-0.5 rounded-full border border-[#30363d]">Beta</span>
+            </div>
+            <!-- 緑色のNewボタン -->
+            <a href="#upload-section" id="nav-upload-btn" class="bg-[#238636] hover:bg-[#2ea043] text-white text-xs font-semibold py-1.5 px-3 rounded-md shadow-sm transition-colors border border-[#2a7e39]">
+                New Repository
+            </a>
+        </div>
+    </header>
+
+    <!-- 📦 メイン領域 -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- ================= 【画面1: トップページ (ダッシュボード)】 ================= -->
+        <div id="page-home" class="space-y-8">
+            
+            <!-- GitHub風 投稿フォーム (リポジトリ新規作成風) -->
+            <section id="upload-section" class="bg-[#161b22] border border-[#30363d] rounded-md p-6 max-w-xl mx-auto shadow-xl">
+                <div class="border-b border-[#30363d] pb-3 mb-4">
+                    <h2 class="text-lg font-semibold text-[#f0f6fc]">Create a new image repository</h2>
+                    <p class="text-xs text-[#8b949e] mt-1">A repository contains all image files and descriptions.</p>
+                </div>
+                <form id="upload-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#f0f6fc] mb-1">Owner * (Your Nickname)</label>
+                        <input type="text" id="input-author" required class="w-full bg-[#0d1117] border border-[#30363d] rounded-md px-3 py-2 text-sm text-[#f0f6fc] focus:outline-none focus:border-[#58a6ff]" placeholder="example: octocat">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#f0f6fc] mb-1">Repository Name * (Image Title)</label>
+                        <input type="text" id="input-title" required class="w-full bg-[#0d1117] border border-[#30363d] rounded-md px-3 py-2 text-sm text-[#f0f6fc] focus:outline-none focus:border-[#58a6ff]" placeholder="example: my-best-photo">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#f0f6fc] mb-1">Description (Optional)</label>
+                        <textarea id="input-desc" required rows="3" class="w-full bg-[#0d1117] border border-[#30363d] rounded-md px-3 py-2 text-sm text-[#f0f6fc] focus:outline-none focus:border-[#58a6ff]" placeholder="Write a short description about this image..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#f0f6fc] mb-1">Upload File *</label>
+                        <input type="file" id="input-file" accept="image/*" required class="w-full text-xs text-[#8b949e] file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border file:border-[#30363d] file:text-xs file:font-semibold file:bg-[#21262d] file:text-[#c9d1d9] hover:file:bg-[#30363d] file:cursor-pointer">
+                    </div>
+                    <div class="border-t border-[#30363d] pt-4">
+                        <button type="submit" id="btn-submit" class="bg-[#238636] hover:bg-[#2ea043] text-white text-sm font-semibold py-2 px-4 rounded-md transition-colors cursor-pointer">
+                            Create repository (Commit)
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 全員の作品一覧 (GitHubのExplore風) -->
+            <section>
+                <h2 class="text-base font-semibold mb-4 text-[#f0f6fc] flex items-center gap-2">⭐ Trending Repositories</h2>
+                <div id="gallery-all" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+            </section>
+        </div>
+
+        <!-- ================= 【画面2: プロフィールページ (ユーザーのマイページ)】 ================= -->
+        <div id="page-profile" class="hidden md:flex gap-6">
+            <!-- 左側：プロフィール欄 -->
+            <div class="w-full md:w-1/4 space-y-4">
+                <div class="w-full aspect-square bg-[#21262d] border border-[#30363d] rounded-full flex items-center justify-center text-6xl shadow-md" id="profile-avatar">👤</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-[#f0f6fc] mt-2" id="profile-name">Username</h2>
+                    <p class="text-[#8b949e] text-sm">Image Creator</p>
+                </div>
+                <button class="w-full bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] border border-[#30363d] text-xs font-semibold py-1.5 rounded-md transition-colors">Edit profile</button>
+            </div>
+            <!-- 右側：作品一覧（リポジトリ一覧風） -->
+            <div class="w-full md:w-3/4">
+                <div class="border-b border-[#30363d] pb-2 mb-4">
+                    <h3 class="text-sm font-semibold text-[#f0f6fc] flex items-center gap-2">📖 Repositories</h3>
+                </div>
+                <div id="gallery-profile" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- ================= 【画面3: 作品詳細ページ (コード確認画面風)】 ================= -->
+        <div id="page-detail" class="hidden max-w-4xl mx-auto bg-[#161b22] border border-[#30363d] rounded-md overflow-hidden shadow-2xl">
+            <!-- 画面上部のパス表示風のバー -->
+            <div class="bg-[#161b22] border-b border-[#30363d] px-4 py-3 flex justify-between items-center">
+                <div class="text-sm font-semibold text-[#58a6ff]">
+                    <a id="detail-author-link" href="#" class="hover:underline"></a> / <span id="detail-title" class="text-[#f0f6fc]"></span>
+                </div>
+                <!-- 本物のダウンロードボタン -->
+                <button id="btn-download" class="bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] border border-[#30363d] text-xs font-semibold py-1.5 px-3 rounded-md flex items-center gap-1 transition-colors cursor-pointer">
+                    📥 Download Raw Image
+                </button>
+            </div>
+            <!-- メインコンテンツ（画像と説明） -->
+            <div class="p-6 space-y-6">
+                <div class="bg-[#0d1117] border border-[#30363d] rounded-md p-4 flex items-center justify-center overflow-hidden">
+                    <img id="detail-img" src="" alt="" class="w-full h-auto object-contain max-h-[550px] rounded">
+                </div>
+                <div class="bg-[#0d1117] border border-[#30363d] rounded-md p-4">
+                    <div class="text-xs font-semibold text-[#8b949e] border-b border-[#30363d] pb-2 mb-2">README.md</div>
+                    <p id="detail-desc" class="text-sm text-[#c9d1d9] leading-relaxed whitespace-pre-wrap"></p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- メインJSをモジュール形式で読み込み -->
+    <script type="module" src="共有画像サイト.js"></script>
+</body>
+</html>
